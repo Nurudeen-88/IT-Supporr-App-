@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IT Support Ticket System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>IT Support Ticket System</h1>
+
+        <form id="ticketForm">
+
+            <label for="name">Name</label>
+            <input type="text" id="name" required>
+
+            <label for="problem">Problem</label>
+            <textarea id="problem" required></textarea>
+
+            <label for="priority">Priority</label>
+
+            <select id="priority">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <button type="submit">
+                Submit Ticket
+            </button>
+
+        </form>
+
+        <div id="message"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
