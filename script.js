@@ -1,17 +1,11 @@
-const form = document.getElementById("ticketForm");
-const message = document.getElementById("message");
 
-form.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("name").value;
 const form = document.getElementById("ticketForm");
 const message = document.getElementById("message");
 
 // Load previously saved tickets
 let tickets = JSON.parse(localStorage.getItem("tickets")) || [];
 
+// Handle form submission
 form.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -29,10 +23,9 @@ form.addEventListener("submit", function(event) {
         date: new Date().toLocaleString()
     };
 
-    // Add ticket to the ticket collection
+    // Save ticket
     tickets.push(ticket);
 
-    // Save tickets in browser storage
     localStorage.setItem("tickets", JSON.stringify(tickets));
 
     // Display confirmation
@@ -40,8 +33,4 @@ form.addEventListener("submit", function(event) {
         "Ticket submitted successfully! Ticket ID: " + ticket.id;
 
     form.reset();
-});
-
-
-
 });
