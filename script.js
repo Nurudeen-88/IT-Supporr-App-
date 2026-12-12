@@ -1,11 +1,17 @@
 
 const form = document.getElementById("ticketForm");
 const message = document.getElementById("message");
+const ticketHistory = document.getElementById("ticketHistory");
 
 // Load previously saved tickets
 let tickets = JSON.parse(localStorage.getItem("tickets")) || [];
 
-// Handle form submission
+// Save tickets to browser storage
+function saveTickets() {
+    localStorage.setItem("tickets", JSON.stringify(tickets));
+}
+
+// Handle new ticket submissions
 form.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -13,7 +19,6 @@ form.addEventListener("submit", function(event) {
     const problem = document.getElementById("problem").value;
     const priority = document.getElementById("priority").value;
 
-    // Create a new ticket
     const ticket = {
         id: "TKT-" + Date.now(),
         name: name,
@@ -23,21 +28,16 @@ form.addEventListener("submit", function(event) {
         date: new Date().toLocaleString()
     };
 
-    // Save ticket
     tickets.push(ticket);
 
-    localStorage.setItem("tickets", JSON.stringify(tickets));
+    saveTickets();
     displayTickets();
 
-    // Display confirmation
     message.textContent =
         "Ticket submitted successfully! Ticket ID: " + ticket.id;
 
     form.reset();
 });
-
-// Find the ticket history table
-const ticketHistory = document.getElementById("ticketHistory");
 
 // Display all saved tickets
 function displayTickets() {
@@ -55,8 +55,34 @@ function displayTickets() {
         const priorityCell = document.createElement("td");
         priorityCell.textContent = ticket.priority;
 
+        // Create status selection
         const statusCell = document.createElement("td");
-        statusCell.textContent = ticket.status;
+        const statusSelect = document.createElement("select");
+
+        const statuses = ["Open", "In Progress", "Resolved"];
+
+        statuses.forEach(function(status) {
+            const option = document.createElement("option");
+            option.value = status;
+            option.textContent = status;
+
+            statusSelect.appendChild(option);
+        });
+
+        statusSelect.value = ticket.status || "Open";
+
+        // Update ticket status when changed
+        statusSelect.addEventListener("change", function() {
+            ticket.status = statusSelect.value;
+
+            saveTickets();
+
+            message.textContent =
+                "Ticket " + ticket.id +
+                " status updated to " + ticket.status;
+        });
+
+        statusCell.appendChild(statusSelect);
 
         row.appendChild(idCell);
         row.appendChild(nameCell);
@@ -69,4 +95,3 @@ function displayTickets() {
 
 // Display saved tickets when the page loads
 displayTickets();
-
