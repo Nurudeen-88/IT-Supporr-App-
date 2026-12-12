@@ -27,6 +27,7 @@ form.addEventListener("submit", function(event) {
     tickets.push(ticket);
 
     localStorage.setItem("tickets", JSON.stringify(tickets));
+    displayTickets();
 
     // Display confirmation
     message.textContent =
@@ -34,3 +35,38 @@ form.addEventListener("submit", function(event) {
 
     form.reset();
 });
+
+// Find the ticket history table
+const ticketHistory = document.getElementById("ticketHistory");
+
+// Display all saved tickets
+function displayTickets() {
+    ticketHistory.innerHTML = "";
+
+    tickets.forEach(function(ticket) {
+        const row = document.createElement("tr");
+
+        const idCell = document.createElement("td");
+        idCell.textContent = ticket.id;
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = ticket.name;
+
+        const priorityCell = document.createElement("td");
+        priorityCell.textContent = ticket.priority;
+
+        const statusCell = document.createElement("td");
+        statusCell.textContent = ticket.status;
+
+        row.appendChild(idCell);
+        row.appendChild(nameCell);
+        row.appendChild(priorityCell);
+        row.appendChild(statusCell);
+
+        ticketHistory.appendChild(row);
+    });
+}
+
+// Display saved tickets when the page loads
+displayTickets();
+
