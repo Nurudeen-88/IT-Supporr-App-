@@ -2,6 +2,7 @@
 const form = document.getElementById("ticketForm");
 const message = document.getElementById("message");
 const ticketHistory = document.getElementById("ticketHistory");
+const ticketSearch = document.getElementById("ticketSearch");
 
 // Load previously saved tickets
 let tickets = JSON.parse(localStorage.getItem("tickets")) || [];
@@ -31,7 +32,7 @@ form.addEventListener("submit", function(event) {
     tickets.push(ticket);
 
     saveTickets();
-    displayTickets();
+    displayTickets(ticketSearch.value);
 
     message.textContent =
         "Ticket submitted successfully! Ticket ID: " + ticket.id;
@@ -39,11 +40,34 @@ form.addEventListener("submit", function(event) {
     form.reset();
 });
 
-// Display all saved tickets
-function displayTickets() {
+// Display and search saved tickets
+function displayTickets(searchTerm = "") {
     ticketHistory.innerHTML = "";
 
-    tickets.forEach(function(ticket) {
+    const search = searchTerm.toLowerCase();
+
+    const matchingTickets = tickets.filter(function(ticket) {
+        return (
+            ticket.id.toLowerCase().includes(search) ||
+            ticket.name.toLowerCase().includes(search) ||
+            ticket.status.toLowerCase().includes(search)
+        );
+    });
+
+    if (matchingTickets.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 4;
+        cell.textContent = "No matching tickets found.";
+
+        row.appendChild(cell);
+        ticketHistory.appendChild(row);
+
+        return;
+    }
+
+    matchingTickets.forEach(function(ticket) {
         const row = document.createElement("tr");
 
         const idCell = document.createElement("td");
@@ -80,6 +104,8 @@ function displayTickets() {
             message.textContent =
                 "Ticket " + ticket.id +
                 " status updated to " + ticket.status;
+
+            displayTickets(ticketSearch.value);
         });
 
         statusCell.appendChild(statusSelect);
@@ -92,6 +118,11 @@ function displayTickets() {
         ticketHistory.appendChild(row);
     });
 }
+
+// Search as the user types
+ticketSearch.addEventListener("input", function() {
+    displayTickets(ticketSearch.value);
+});
 
 // Display saved tickets when the page loads
 displayTickets();
